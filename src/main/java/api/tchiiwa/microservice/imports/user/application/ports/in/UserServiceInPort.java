@@ -1,0 +1,16 @@
+package api.tchiiwa.microservice.imports.user.application.ports.in;
+
+import api.tchiiwa.microservice.imports.user.application.dtos.PaginatedUsersResponseDTO;
+import api.tchiiwa.microservice.imports.user.application.dtos.PaginationUserRequestDTO;
+import api.tchiiwa.microservice.imports.user.application.dtos.UserCreateRequestDto;
+import api.tchiiwa.microservice.imports.user.application.dtos.UserResponseDto;
+
+public interface UserServiceInPort {
+    void create(UserCreateRequestDto dto);
+
+    PaginatedUsersResponseDTO getAll(PaginationUserRequestDTO dto);
+
+    UserResponseDto getUserById(String id);
+
+    void deleteUser(Long id);
+}
