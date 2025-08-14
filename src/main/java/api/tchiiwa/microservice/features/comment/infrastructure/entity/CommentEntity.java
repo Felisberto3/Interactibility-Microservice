@@ -61,8 +61,10 @@ public class CommentEntity {
     @JoinColumn(name = "parentCommentId")
     private CommentEntity parentComment; // nome igual
 
+    private Long totalReplies;
+
     @OneToMany(mappedBy = "parentComment", cascade = CascadeType.ALL)
-    private List<CommentEntity> answers = new ArrayList<>();
+    private List<CommentEntity> replies = new ArrayList<>();
 
     @Column(updatable = false, nullable = false)
     @CreationTimestamp
@@ -78,7 +80,7 @@ public class CommentEntity {
     }
 
     public CommentEntity(Long id, UUID uuid, String content, UserEntity user, UUID targetId,
-            TargetTypeEnum targetTypeEnum, CommentEntity parentComment, List<CommentEntity> answers,
+            TargetTypeEnum targetTypeEnum, CommentEntity parentComment, Long totalReplies, List<CommentEntity> replies,
             LocalDateTime createdAt, LocalDateTime updateAt, LocalDateTime deletedAt) {
         this.id = id;
         this.uuid = uuid;
@@ -87,7 +89,8 @@ public class CommentEntity {
         this.targetId = targetId;
         this.targetTypeEnum = targetTypeEnum;
         this.parentComment = parentComment;
-        this.answers = answers;
+        this.totalReplies = totalReplies;
+        this.replies = replies;
         this.createdAt = createdAt;
         this.updateAt = updateAt;
         this.deletedAt = deletedAt;
@@ -149,12 +152,20 @@ public class CommentEntity {
         this.parentComment = parentComment;
     }
 
-    public List<CommentEntity> getAnswers() {
-        return answers;
+    public Long getTotalReplies() {
+        return totalReplies;
     }
 
-    public void setAnswers(List<CommentEntity> answers) {
-        this.answers = answers;
+    public void setTotalReplies(Long totalReplies) {
+        this.totalReplies = totalReplies;
+    }
+
+    public List<CommentEntity> getReplies() {
+        return replies;
+    }
+
+    public void setReplies(List<CommentEntity> replies) {
+        this.replies = replies;
     }
 
     public LocalDateTime getCreatedAt() {

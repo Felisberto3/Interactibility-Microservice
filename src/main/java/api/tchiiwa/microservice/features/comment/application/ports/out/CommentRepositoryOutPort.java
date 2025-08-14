@@ -21,4 +21,6 @@ public interface CommentRepositoryOutPort {
 
     void create(CommentModel model);
 
+    void updateTotalReplies(CommentModel model);
+
 }

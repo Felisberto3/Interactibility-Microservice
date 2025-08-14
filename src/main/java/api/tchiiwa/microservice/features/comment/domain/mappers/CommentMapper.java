@@ -15,15 +15,15 @@ public interface CommentMapper {
 
     // ===== Base methods =====
     @Mapping(target = "parentComment", ignore = true)
-    @Mapping(target = "answers", ignore = true)
+    @Mapping(target = "replies", ignore = true)
     CommentEntity fromModelToEntityBase(CommentModel model);
 
     @Mapping(target = "parentComment", ignore = true)
-    @Mapping(target = "answers", ignore = true)
+    @Mapping(target = "replies", ignore = true)
     CommentModel fromEntityToModelBase(CommentEntity entity);
 
     @Mapping(target = "parentComment", ignore = true)
-    @Mapping(target = "answers", ignore = true)
+    @Mapping(target = "replies", ignore = true)
     CommentResponseDto fromModelToResponseDtoBase(CommentModel model);
 
     // ===== Default methods with manual relationship mapping =====
@@ -34,12 +34,12 @@ public interface CommentMapper {
 
         CommentEntity entity = fromModelToEntityBase(commentModel);
 
-        if (commentModel.getAnswers() != null && !commentModel.getAnswers().isEmpty()) {
-            List<CommentEntity> newAnswers = commentModel.getAnswers()
+        if (commentModel.getReplies() != null && !commentModel.getReplies().isEmpty()) {
+            List<CommentEntity> newReplies = commentModel.getReplies()
                     .stream()
                     .map(this::fromModelToEntityBase)
                     .toList();
-            entity.setAnswers(newAnswers);
+            entity.setReplies(newReplies);
         }
 
         if (commentModel.getParentComment() != null) {
@@ -55,12 +55,12 @@ public interface CommentMapper {
 
         CommentModel model = fromEntityToModelBase(commentEntity);
 
-        if (commentEntity.getAnswers() != null && !commentEntity.getAnswers().isEmpty()) {
-            List<CommentModel> newAnswers = commentEntity.getAnswers()
+        if (commentEntity.getReplies() != null && !commentEntity.getReplies().isEmpty()) {
+            List<CommentModel> newReplies = commentEntity.getReplies()
                     .stream()
                     .map(this::fromEntityToModelBase)
                     .toList();
-            model.setAnswers(newAnswers);
+            model.setReplies(newReplies);
         }
 
         if (commentEntity.getParentComment() != null) {
@@ -76,12 +76,12 @@ public interface CommentMapper {
 
         CommentResponseDto dto = fromModelToResponseDtoBase(commentModel);
 
-        if (commentModel.getAnswers() != null && !commentModel.getAnswers().isEmpty()) {
-            List<CommentResponseDto> newAnswers = commentModel.getAnswers()
+        if (commentModel.getReplies() != null && !commentModel.getReplies().isEmpty()) {
+            List<CommentResponseDto> newReplies = commentModel.getReplies()
                     .stream()
                     .map(this::fromModelToResponseDtoBase)
                     .toList();
-            dto.setAnswers(newAnswers);
+            dto.setReplies(newReplies);
         }
 
         if (commentModel.getParentComment() != null) {
@@ -97,21 +97,21 @@ public interface CommentMapper {
 
 // // -------- Entity → Model --------
 // @Mapping(target = "parentComment", qualifiedByName = "toSummaryModel")
-// @Mapping(target = "answers", qualifiedByName = "toSummaryModelList")
+// @Mapping(target = "Replies", qualifiedByName = "toSummaryModelList")
 // CommentModel fromEntityToModel(CommentEntity entity);
 
 // List<CommentModel> fromEntityListToModelList(List<CommentEntity> entities);
 
 // // -------- Model → Entity --------
 // @Mapping(target = "parentComment", ignore = true) // evita loop
-// @Mapping(target = "answers", ignore = true) // evita loop
+// @Mapping(target = "Replies", ignore = true) // evita loop
 // CommentEntity fromModelToEntity(CommentModel model);
 
 // List<CommentEntity> fromModelListToEntityList(List<CommentModel> models);
 
 // // -------- Model → DTO completo --------
 // @Mapping(target = "parentComment", qualifiedByName = "toSummaryDto")
-// @Mapping(target = "answers", qualifiedByName = "toSummaryDtoList")
+// @Mapping(target = "Replies", qualifiedByName = "toSummaryDtoList")
 // CommentResponseDto fromModelToResponseDto(CommentModel model);
 
 // List<CommentResponseDto> fromModelListToResponseDtoList(List<CommentModel>
@@ -120,7 +120,7 @@ public interface CommentMapper {
 // // -------- Resumidos (para evitar loop infinito) --------
 // @Named("toSummaryModel")
 // @Mapping(target = "parentComment", ignore = true)
-// @Mapping(target = "answers", ignore = true)
+// @Mapping(target = "Replies", ignore = true)
 // CommentModel toSummaryModel(CommentEntity entity);
 
 // @Named("toSummaryModelList")
@@ -129,7 +129,7 @@ public interface CommentMapper {
 
 // @Named("toSummaryDto")
 // @Mapping(target = "parentComment", ignore = true)
-// @Mapping(target = "answers", ignore = true)
+// @Mapping(target = "Replies", ignore = true)
 // CommentResponseDto toSummaryDto(CommentModel model);
 
 // @Named("toSummaryDtoList")

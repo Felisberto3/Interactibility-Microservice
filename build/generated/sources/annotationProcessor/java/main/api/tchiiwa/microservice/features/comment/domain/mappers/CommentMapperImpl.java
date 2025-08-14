@@ -10,7 +10,7 @@ import javax.annotation.processing.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-08-13T12:25:23+0100",
+    date = "2025-08-14T18:04:55+0100",
     comments = "version: 1.6.0, compiler: IncrementalProcessingEnvironment from gradle-language-java-8.14.jar, environment: Java 21.0.7 (Ubuntu)"
 )
 @ApplicationScoped
@@ -33,6 +33,7 @@ public class CommentMapperImpl implements CommentMapper {
         commentEntity.setUser( userMapper.fromModelToEntity( model.getUser() ) );
         commentEntity.setTargetId( model.getTargetId() );
         commentEntity.setTargetTypeEnum( model.getTargetTypeEnum() );
+        commentEntity.setTotalReplies( model.getTotalReplies() );
         commentEntity.setCreatedAt( model.getCreatedAt() );
         commentEntity.setUpdateAt( model.getUpdateAt() );
         commentEntity.setDeletedAt( model.getDeletedAt() );
@@ -54,6 +55,7 @@ public class CommentMapperImpl implements CommentMapper {
         commentModel.setUser( userMapper.fromEntityToModel( entity.getUser() ) );
         commentModel.setTargetId( entity.getTargetId() );
         commentModel.setTargetTypeEnum( entity.getTargetTypeEnum() );
+        commentModel.setTotalReplies( entity.getTotalReplies() );
         commentModel.setCreatedAt( entity.getCreatedAt() );
         commentModel.setUpdateAt( entity.getUpdateAt() );
         commentModel.setDeletedAt( entity.getDeletedAt() );
@@ -75,6 +77,7 @@ public class CommentMapperImpl implements CommentMapper {
         commentResponseDto.setUser( userMapper.fromModelToDto( model.getUser() ) );
         commentResponseDto.setTargetId( model.getTargetId() );
         commentResponseDto.setTargetTypeEnum( model.getTargetTypeEnum() );
+        commentResponseDto.setTotalReplies( model.getTotalReplies() );
         commentResponseDto.setCreatedAt( model.getCreatedAt() );
         commentResponseDto.setUpdateAt( model.getUpdateAt() );
         commentResponseDto.setDeletedAt( model.getDeletedAt() );

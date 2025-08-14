@@ -62,6 +62,7 @@ public class CommentRepository implements CommentRepositoryOutPort {
 
     @Override
     public Optional<CommentModel> findByUuid(UUID uuid) {
+
         return this.commentRepository
                 .find("uuid", uuid)
                 .firstResultOptional()
@@ -86,6 +87,16 @@ public class CommentRepository implements CommentRepositoryOutPort {
         if (model.getTargetTypeEnum() != null) {
             commentEntity.setTargetTypeEnum(model.getTargetTypeEnum());
         }
+
+        if (model.getTotalReplies() != null) {
+            commentEntity.setTotalReplies(model.getTotalReplies());
+        }
+
+    }
+
+    @Override
+    public void updateTotalReplies(CommentModel model) {
+        this.commentRepository.update("totalReplies = ?1 where id= ?2", model.getTotalReplies(), model.getId());
 
     }
 

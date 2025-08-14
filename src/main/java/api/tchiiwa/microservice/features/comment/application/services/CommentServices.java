@@ -63,11 +63,17 @@ public class CommentServices implements CommentServiceInPort {
                     .orElseThrow(() -> new CommentNotFoundException(
                             "Comment Id ' " + dto.getParentCommentId() + " ' not found in database "));
 
+            Long oldTotalParentReplies = commentParentModel.getTotalReplies();
+            Long totalParantReplies = oldTotalParentReplies != null ? oldTotalParentReplies + 1 : 1;
+
+            commentParentModel.setTotalReplies(totalParantReplies);
+
+            this.commentRepository.updateTotalReplies(commentParentModel);
+
             commentModel.setParentComment(commentParentModel);
         }
 
-        CourseModel courseModel = this.courseRepository
-                .findByUuid(commentModel.getTargetId())
+        CourseModel courseModel = this.courseRepository.findByUuid(commentModel.getTargetId())
                 .orElseThrow(
                         () -> new CourseNotFoundException("course not found with id " + commentModel.getTargetId()));
 
@@ -166,6 +172,7 @@ public class CommentServices implements CommentServiceInPort {
         CommentModel commentModel = new CommentModel();
 
         commentModel.setContent(dto.getContent());
+
         commentModel.setId(id);
 
         this.commentRepository.update(commentModel);

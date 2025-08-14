@@ -15,7 +15,8 @@ public class CommentResponseDto {
     private UUID targetId;
     private TargetTypeEnum targetTypeEnum;
     private CommentResponseDto parentComment;
-    private List<CommentResponseDto> answers;
+    private Long totalReplies;
+    private List<CommentResponseDto> replies;
     private LocalDateTime createdAt;
     private LocalDateTime updateAt;
     private LocalDateTime deletedAt;
@@ -24,8 +25,9 @@ public class CommentResponseDto {
     }
 
     public CommentResponseDto(Long id, UUID uuid, String content, UserResponseDto user, UUID targetId,
-            TargetTypeEnum targetTypeEnum, CommentResponseDto parentComment, List<CommentResponseDto> answers,
-            LocalDateTime createdAt, LocalDateTime updateAt, LocalDateTime deletedAt) {
+            TargetTypeEnum targetTypeEnum, CommentResponseDto parentComment, Long totalReplies,
+            List<CommentResponseDto> replies, LocalDateTime createdAt, LocalDateTime updateAt,
+            LocalDateTime deletedAt) {
         this.id = id;
         this.uuid = uuid;
         this.content = content;
@@ -33,7 +35,8 @@ public class CommentResponseDto {
         this.targetId = targetId;
         this.targetTypeEnum = targetTypeEnum;
         this.parentComment = parentComment;
-        this.answers = answers;
+        this.totalReplies = totalReplies;
+        this.replies = replies;
         this.createdAt = createdAt;
         this.updateAt = updateAt;
         this.deletedAt = deletedAt;
@@ -95,12 +98,20 @@ public class CommentResponseDto {
         this.parentComment = parentComment;
     }
 
-    public List<CommentResponseDto> getAnswers() {
-        return answers;
+    public Long getTotalReplies() {
+        return totalReplies;
     }
 
-    public void setAnswers(List<CommentResponseDto> answers) {
-        this.answers = answers;
+    public void setTotalReplies(Long totalReplies) {
+        this.totalReplies = totalReplies;
+    }
+
+    public List<CommentResponseDto> getReplies() {
+        return replies;
+    }
+
+    public void setReplies(List<CommentResponseDto> replies) {
+        this.replies = replies;
     }
 
     public LocalDateTime getCreatedAt() {
