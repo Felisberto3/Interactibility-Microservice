@@ -3,6 +3,7 @@ package api.tchiiwa.microservice.features.share.application.services;
 import java.util.List;
 import java.util.UUID;
 
+import api.tchiiwa.microservice.features.comment.domain.exceptions.CommentNotFoundException;
 import api.tchiiwa.microservice.features.share.application.dtos.ShareCreateRequestDto;
 import api.tchiiwa.microservice.features.share.application.dtos.SharePaginatedResposeDto;
 import api.tchiiwa.microservice.features.share.application.dtos.SharePaginationRequestDto;
@@ -72,9 +73,28 @@ public class ShareService implements ShareServiceInPort {
     @Transactional
     @Override
     public void delete(Long id) {
-        this.shareRepository
+        ShareModel shareModel = this.shareRepository
                 .findById(id)
                 .orElseThrow(() -> new ShareNotFoundException("Share not foud with id " + id));
+
+        CourseModel courseModel = this.courseRepository
+                .findByUuid(shareModel.getTargetId())
+                .orElseThrow(() -> new ShareNotFoundException("course Id not Found with id " +
+                        shareModel.getTargetId()));
+
+        Long totalShares = courseModel.getTotalShares();
+
+        if (totalShares == null || totalShares.compareTo(2L) < 0) {
+            totalShares = 0L;
+        } else {
+            totalShares--;
+        }
+
+        courseModel.setTotalShares(totalShares);
+
+        // delete and udpate course
+
+        this.courseRepository.update(courseModel);
 
         this.shareRepository.deleteShareById(id);
 

@@ -1,0 +1,70 @@
+package api.tchiiwa.microservice.imports.course.infrastructure.rabbitmq;
+
+import org.eclipse.microprofile.config.inject.ConfigProperty;
+
+import com.rabbitmq.client.Channel;
+import com.rabbitmq.client.Connection;
+import com.rabbitmq.client.ConnectionFactory;
+
+import io.quarkus.runtime.StartupEvent;
+import jakarta.annotation.PreDestroy;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Observes;
+
+@ApplicationScoped
+public class RabbitMQCourseConfig {
+    @ConfigProperty(name = "rabbitmq.uri")
+    String rabbitmqUri;
+
+    @ConfigProperty(name = "rabbitmq.auth.exchange")
+    String exchangeName;
+
+    @ConfigProperty(name = "rabbitmq.course.created.queue")
+    String queueCreated;
+
+    @ConfigProperty(name = "rabbitmq.course.deleted.queue")
+    String queueDeleted;
+
+    private Connection connection;
+
+    void onStart(@Observes StartupEvent init) {
+        try {
+            ConnectionFactory factory = new ConnectionFactory();
+
+            factory.setUri(rabbitmqUri);
+            factory.setAutomaticRecoveryEnabled(true);
+            factory.setNetworkRecoveryInterval(5000);
+
+            connection = factory.newConnection();
+
+            try (Channel ch = connection.createChannel()) {
+                ch.exchangeDeclare(exchangeName, "topic", true);
+
+                ch.queueDeclare(queueCreated, true, false, false, null);
+                ch.queueBind(queueCreated, exchangeName, "auth.course.created");
+
+                ch.queueDeclare(queueDeleted, true, false, false, null);
+                ch.queueBind(queueDeleted, exchangeName, "auth.course.deleted");
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException("Erro ao inicializar config RabbitMQ ", e);
+        }
+    }
+
+    public Connection getConnection() {
+        return connection;
+    }
+
+    @PreDestroy
+    void shutDown() {
+        try {
+            if (connection != null) {
+                connection.close();
+            }
+
+        } catch (Exception ignored) {
+
+        }
+    }
+}

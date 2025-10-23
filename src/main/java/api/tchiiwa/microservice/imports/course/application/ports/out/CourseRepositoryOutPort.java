@@ -9,7 +9,8 @@ import api.tchiiwa.microservice.imports.course.domain.models.CourseModel;
 public interface CourseRepositoryOutPort {
     void create(CourseModel model);
 
-    void delete(Long id);
+    // void delete(Long id);
+    void delete(UUID uuid);
 
     Optional<CourseModel> findByUuid(UUID uuid);
 

@@ -3,11 +3,15 @@ package api.tchiiwa.microservice.imports.course.infrastructure.entity;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -17,28 +21,27 @@ import jakarta.persistence.Table;
 @SQLRestriction("deletedat IS NULL")
 public class CourseEntity {
     @Id
-    @Column(nullable = false, unique = true)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private UUID uuid;
+    private UUID refUuid;
 
-    @Column(nullable = false)
     private String title;
 
     @Column(nullable = false, updatable = true)
-    private Long totalComments;
+    private Long totalComments = 0L;
 
     @Column(nullable = false, updatable = true)
-    private Long totalShares;
+    private Long totalShares = 0L;
 
     @Column(nullable = false, updatable = true)
-    private Long totalViews;
+    private Long totalViews = 0L;
 
-    @Column(nullable = false)
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
-    @Column(nullable = false)
+    @UpdateTimestamp
     private LocalDateTime updatedAt;
 
     private LocalDateTime deletedAt;
@@ -46,10 +49,10 @@ public class CourseEntity {
     public CourseEntity() {
     }
 
-    public CourseEntity(Long id, UUID uuid, String title, Long totalComments, Long totalShares, Long totalViews,
+    public CourseEntity(Long id, UUID refUuid, String title, Long totalComments, Long totalShares, Long totalViews,
             LocalDateTime createdAt, LocalDateTime updatedAt, LocalDateTime deletedAt) {
         this.id = id;
-        this.uuid = uuid;
+        this.refUuid = refUuid;
         this.title = title;
         this.totalComments = totalComments;
         this.totalShares = totalShares;
@@ -67,12 +70,12 @@ public class CourseEntity {
         this.id = id;
     }
 
-    public UUID getUuid() {
-        return uuid;
+    public UUID getRefUuid() {
+        return refUuid;
     }
 
-    public void setUuid(UUID uuid) {
-        this.uuid = uuid;
+    public void setRefUuid(UUID refUuid) {
+        this.refUuid = refUuid;
     }
 
     public String getTitle() {

@@ -9,7 +9,7 @@ import javax.annotation.processing.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-08-14T14:03:06+0100",
+    date = "2025-10-23T16:33:28+0100",
     comments = "version: 1.6.0, compiler: IncrementalProcessingEnvironment from gradle-language-java-8.14.jar, environment: Java 21.0.7 (Ubuntu)"
 )
 @ApplicationScoped
@@ -24,10 +24,6 @@ public class UserMapperImpl implements UserMapper {
         UserModel userModel = new UserModel();
 
         userModel.setId( dto.getId() );
-        userModel.setUuid( dto.getUuid() );
-        userModel.setName( dto.getName() );
-        userModel.setEmail( dto.getEmail() );
-        userModel.setAvatarUrl( dto.getAvatarUrl() );
         userModel.setCreatedAt( dto.getCreatedAt() );
         userModel.setUpdatedAt( dto.getUpdatedAt() );
         userModel.setDeletedAt( dto.getDeletedAt() );
@@ -44,10 +40,7 @@ public class UserMapperImpl implements UserMapper {
         UserEntity userEntity = new UserEntity();
 
         userEntity.setId( model.getId() );
-        userEntity.setUuid( model.getUuid() );
-        userEntity.setName( model.getName() );
-        userEntity.setEmail( model.getEmail() );
-        userEntity.setAvatarUrl( model.getAvatarUrl() );
+        userEntity.setRefUuid( model.getRefUuid() );
         userEntity.setCreatedAt( model.getCreatedAt() );
         userEntity.setUpdatedAt( model.getUpdatedAt() );
         userEntity.setDeletedAt( model.getDeletedAt() );
@@ -64,10 +57,7 @@ public class UserMapperImpl implements UserMapper {
         UserModel userModel = new UserModel();
 
         userModel.setId( entity.getId() );
-        userModel.setUuid( entity.getUuid() );
-        userModel.setName( entity.getName() );
-        userModel.setEmail( entity.getEmail() );
-        userModel.setAvatarUrl( entity.getAvatarUrl() );
+        userModel.setRefUuid( entity.getRefUuid() );
         userModel.setCreatedAt( entity.getCreatedAt() );
         userModel.setUpdatedAt( entity.getUpdatedAt() );
         userModel.setDeletedAt( entity.getDeletedAt() );
@@ -83,11 +73,7 @@ public class UserMapperImpl implements UserMapper {
 
         UserResponseDto userResponseDto = new UserResponseDto();
 
-        userResponseDto.setId( model.getId() );
-        userResponseDto.setUuid( model.getUuid() );
-        userResponseDto.setName( model.getName() );
-        userResponseDto.setEmail( model.getEmail() );
-        userResponseDto.setAvatarUrl( model.getAvatarUrl() );
+        userResponseDto.setRefUuid( model.getRefUuid() );
         userResponseDto.setCreatedAt( model.getCreatedAt() );
         userResponseDto.setUpdatedAt( model.getUpdatedAt() );
 

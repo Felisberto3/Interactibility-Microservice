@@ -18,6 +18,6 @@ public class DeleteCourseController {
     @Path("delete/{id}")
     @DELETE
     public void delete(@PathParam("id") Long id) {
-        this.courseServices.delete(id);
+        // this.courseServices.delete(id);
     }
 }

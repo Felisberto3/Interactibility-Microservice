@@ -5,11 +5,16 @@ import java.util.UUID;
 
 public class CourseResponseDto {
     private Long id;
-    private UUID uuid;
+    private UUID refUuid;
+
     private String title;
-    private Long totalComments;
-    private Long totalShares;
-    private Long totalViews;
+
+    private Long totalComments = 0L;
+
+    private Long totalShares = 0L;
+
+    private Long totalViews = 0L;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
@@ -19,10 +24,10 @@ public class CourseResponseDto {
     public CourseResponseDto() {
     }
 
-    public CourseResponseDto(Long id, UUID uuid, String title, Long totalComments, Long totalShares, Long totalViews,
+    public CourseResponseDto(Long id, UUID refUuid, String title, Long totalComments, Long totalShares, Long totalViews,
             LocalDateTime createdAt, LocalDateTime updatedAt, LocalDateTime deletedAt) {
         this.id = id;
-        this.uuid = uuid;
+        this.refUuid = refUuid;
         this.title = title;
         this.totalComments = totalComments;
         this.totalShares = totalShares;
@@ -40,12 +45,12 @@ public class CourseResponseDto {
         this.id = id;
     }
 
-    public UUID getUuid() {
-        return uuid;
+    public UUID getRefUuid() {
+        return refUuid;
     }
 
-    public void setUuid(UUID uuid) {
-        this.uuid = uuid;
+    public void setRefUuid(UUID refUuid) {
+        this.refUuid = refUuid;
     }
 
     public String getTitle() {

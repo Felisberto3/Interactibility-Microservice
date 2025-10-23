@@ -57,13 +57,13 @@ public class UserRepository implements UserRepositoryOutPort {
 
     @Override
     public Optional<UserModel> findByUuid(UUID uuid) {
-        return userRepository.find("uuid", uuid)
+        return userRepository.find("refUuid", uuid)
                 .firstResultOptional()
                 .map(userMapper::fromEntityToModel);
     }
 
     @Override
-    public void deleteUser(Long id) {
-        this.userRepository.deleteById(id);
+    public void deleteUser(UUID id) {
+        this.userRepository.delete("refUuid", id);
     }
 }

@@ -9,9 +9,11 @@ import api.tchiiwa.microservice.imports.course.application.dtos.PaginationCourse
 import api.tchiiwa.microservice.imports.course.application.dtos.UpdateCourseRequestDto;
 
 public interface CourseServiceInPort {
-    void create(CreateCourseRequestDto dto);
+    // void create(CreateCourseRequestDto dto);
 
-    void delete(Long id);
+    void create(UUID uuid);
+
+    void delete(UUID uuid);
 
     CourseResponseDto findById(String id);
 

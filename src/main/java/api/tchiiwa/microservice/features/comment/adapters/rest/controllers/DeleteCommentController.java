@@ -19,5 +19,6 @@ public class DeleteCommentController {
     @DELETE
     public void deleteById(@PathParam("id") Long id) {
         this.commentServices.delete(id);
+        System.out.println("Passou last function");
     }
 }

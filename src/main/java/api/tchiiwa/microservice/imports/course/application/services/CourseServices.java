@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import api.tchiiwa.microservice.imports.course.application.dtos.CourseResponseDto;
-import api.tchiiwa.microservice.imports.course.application.dtos.CreateCourseRequestDto;
+// import api.tchiiwa.microservice.imports.course.application.dtos.CreateCourseRequestDto;
 import api.tchiiwa.microservice.imports.course.application.dtos.PaginatedCourseDto;
 import api.tchiiwa.microservice.imports.course.application.dtos.PaginationCourseRequestDto;
 import api.tchiiwa.microservice.imports.course.application.dtos.UpdateCourseRequestDto;
@@ -30,28 +30,26 @@ public class CourseServices implements CourseServiceInPort {
 
     @Transactional
     @Override
-    public void create(CreateCourseRequestDto dto) {
+    public void create(UUID uuid) {
 
-        boolean exitId = this.courseRepository.findById(dto.getId()).isPresent();
-        boolean exitUuid = this.courseRepository.findByUuid(dto.getUuid()).isPresent();
+        // boolean exitUuid = this.courseRepository.findByUuid(uuid).isPresent();
 
-        if (exitId || exitUuid) {
-            throw new CourseNotFoundException("Course id already exit");
-        }
+        // if (exitUuid) {
+        // throw new CourseNotFoundException("Course id already exit");
+        // }
 
-        CourseModel courseModel = courseMapper.fromRequestDtoToModel(dto);
+        // CourseModel courseModel = courseMapper.fromRequestDtoToModel(dto);
+        CourseModel courseModel = new CourseModel();
+        courseModel.setRefUuid(uuid);
 
         this.courseRepository.create(courseModel);
     }
 
     @Transactional
     @Override
-    public void delete(Long id) {
-        this.courseRepository
-                .findById(id)
-                .orElseThrow(() -> new CourseNotFoundException("Course not found with id " + id));
+    public void delete(UUID uuid) {
 
-        this.courseRepository.delete(id);
+        this.courseRepository.delete(uuid);
 
     }
 
@@ -132,22 +130,6 @@ public class CourseServices implements CourseServiceInPort {
         var courseModel = new CourseModel();
 
         courseModel.setId(id);
-
-        if (dto.getTitle() != null) {
-            courseModel.setTitle(dto.getTitle());
-        }
-
-        if (dto.getTotalComments() != null) {
-            courseModel.setTotalComments(dto.getTotalComments());
-        }
-
-        if (dto.getTotalShares() != null) {
-            courseModel.setTotalShares(dto.getTotalShares());
-        }
-
-        if (dto.getTotalViews() != null) {
-            courseModel.setTotalViews(dto.getTotalViews());
-        }
 
         if (dto.getUpdatedAt() != null) {
             courseModel.setUpdatedAt(dto.getUpdatedAt());

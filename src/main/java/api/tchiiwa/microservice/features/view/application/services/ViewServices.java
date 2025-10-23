@@ -59,7 +59,7 @@ public class ViewServices implements ViewServiceInPort {
                 .orElseThrow(
                         () -> new CourseNotFoundException("course not found with id " + viewModel.getTargetId()));
 
-        Long totalComments = courseModel.getTotalViews() != null ? courseModel.getTotalViews() + 1 : 1;
+        Long totalComments = courseModel.getTotalViews() != null ? courseModel.getTotalViews() + 1L : 1L;
 
         courseModel.setTotalViews(totalComments);
 

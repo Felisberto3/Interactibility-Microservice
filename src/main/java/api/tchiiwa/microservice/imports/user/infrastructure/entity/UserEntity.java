@@ -3,11 +3,15 @@ package api.tchiiwa.microservice.imports.user.infrastructure.entity;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -17,43 +21,31 @@ import jakarta.persistence.Table;
 @SQLRestriction("deletedat IS NULL")
 public class UserEntity {
     @Id
-    @Column(nullable = false, unique = true)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private UUID uuid;
+    private UUID refUuid;
 
-    @Column(nullable = false)
-    private String name;
-
-    @Column(nullable = false)
-    private String email;
-
-    @Column(nullable = false)
-    private String avatarUrl;
-
-    @Column(nullable = false)
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
-    @Column(nullable = false)
+    @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @Column(nullable = true)
     private LocalDateTime deletedAt;
 
-    public UserEntity(Long id, UUID uuid, String name, String email, String avatarUrl, LocalDateTime createdAt,
-            LocalDateTime updatedAt, LocalDateTime deletedAt) {
+    public UserEntity() {
+
+    }
+
+    public UserEntity(Long id, UUID refUuid, LocalDateTime createdAt, LocalDateTime updatedAt,
+            LocalDateTime deletedAt) {
         this.id = id;
-        this.uuid = uuid;
-        this.name = name;
-        this.email = email;
-        this.avatarUrl = avatarUrl;
+        this.refUuid = refUuid;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.deletedAt = deletedAt;
-    }
-
-    public UserEntity() {
     }
 
     public Long getId() {
@@ -64,36 +56,12 @@ public class UserEntity {
         this.id = id;
     }
 
-    public UUID getUuid() {
-        return uuid;
+    public UUID getRefUuid() {
+        return refUuid;
     }
 
-    public void setUuid(UUID uuid) {
-        this.uuid = uuid;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getAvatarUrl() {
-        return avatarUrl;
-    }
-
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setRefUuid(UUID refUuid) {
+        this.refUuid = refUuid;
     }
 
     public LocalDateTime getCreatedAt() {

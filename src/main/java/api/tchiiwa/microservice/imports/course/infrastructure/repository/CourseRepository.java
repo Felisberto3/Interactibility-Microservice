@@ -30,9 +30,8 @@ public class CourseRepository implements CourseRepositoryOutPort {
     }
 
     @Override
-    public void delete(Long id) {
-        this.courseRepository.deleteById(id);
-
+    public void delete(UUID refUuid) {
+        this.courseRepository.delete("refUuid", refUuid);
     }
 
     @Override
@@ -62,7 +61,7 @@ public class CourseRepository implements CourseRepositoryOutPort {
 
     @Override
     public Optional<CourseModel> findByUuid(UUID uuid) {
-        return courseRepository.find("uuid", uuid)
+        return courseRepository.find("refUuid", uuid)
                 .firstResultOptional()
                 .map(courseMapper::fromEntityToModel);
     }
@@ -74,22 +73,15 @@ public class CourseRepository implements CourseRepositoryOutPort {
                 .findByIdOptional(model.getId())
                 .orElseThrow(() -> new CourseNotFoundException("Course not found with id " + model.getId()));
 
-        if (model.getTitle() != null) {
-            courseEntity.setTitle(model.getTitle());
-        }
-
-        if (model.getTotalComments() != null) {
-            courseEntity.setTotalComments(model.getTotalComments());
-        }
-
-        if (model.getTotalShares() != null) {
-            courseEntity.setTotalShares(model.getTotalShares());
-        }
-
         if (model.getTotalViews() != null) {
             courseEntity.setTotalViews(model.getTotalViews());
         }
-
+        if (model.getTotalComments() != null) {
+            courseEntity.setTotalComments(model.getTotalComments());
+        }
+        if (model.getTotalShares() != null) {
+            courseEntity.setTotalShares(model.getTotalShares());
+        }
         if (model.getUpdatedAt() != null) {
             courseEntity.setUpdatedAt(model.getUpdatedAt());
         }

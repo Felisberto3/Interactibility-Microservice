@@ -9,7 +9,7 @@ import javax.annotation.processing.Generated;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-08-14T14:03:06+0100",
+    date = "2025-10-23T16:33:29+0100",
     comments = "version: 1.6.0, compiler: IncrementalProcessingEnvironment from gradle-language-java-8.14.jar, environment: Java 21.0.7 (Ubuntu)"
 )
 @ApplicationScoped
@@ -24,12 +24,11 @@ public class CourseMapperImpl implements CourseMapper {
         CourseModel courseModel = new CourseModel();
 
         courseModel.setId( dto.getId() );
-        courseModel.setUuid( dto.getUuid() );
+        courseModel.setCreatedAt( dto.getCreatedAt() );
         courseModel.setTitle( dto.getTitle() );
         courseModel.setTotalComments( dto.getTotalComments() );
         courseModel.setTotalShares( dto.getTotalShares() );
         courseModel.setTotalViews( dto.getTotalViews() );
-        courseModel.setCreatedAt( dto.getCreatedAt() );
         courseModel.setUpdatedAt( dto.getUpdatedAt() );
         courseModel.setDeletedAt( dto.getDeletedAt() );
 
@@ -45,7 +44,7 @@ public class CourseMapperImpl implements CourseMapper {
         CourseEntity courseEntity = new CourseEntity();
 
         courseEntity.setId( model.getId() );
-        courseEntity.setUuid( model.getUuid() );
+        courseEntity.setRefUuid( model.getRefUuid() );
         courseEntity.setTitle( model.getTitle() );
         courseEntity.setTotalComments( model.getTotalComments() );
         courseEntity.setTotalShares( model.getTotalShares() );
@@ -66,12 +65,12 @@ public class CourseMapperImpl implements CourseMapper {
         CourseModel courseModel = new CourseModel();
 
         courseModel.setId( entity.getId() );
-        courseModel.setUuid( entity.getUuid() );
+        courseModel.setRefUuid( entity.getRefUuid() );
+        courseModel.setCreatedAt( entity.getCreatedAt() );
         courseModel.setTitle( entity.getTitle() );
         courseModel.setTotalComments( entity.getTotalComments() );
         courseModel.setTotalShares( entity.getTotalShares() );
         courseModel.setTotalViews( entity.getTotalViews() );
-        courseModel.setCreatedAt( entity.getCreatedAt() );
         courseModel.setUpdatedAt( entity.getUpdatedAt() );
         courseModel.setDeletedAt( entity.getDeletedAt() );
 
@@ -87,7 +86,7 @@ public class CourseMapperImpl implements CourseMapper {
         CourseResponseDto courseResponseDto = new CourseResponseDto();
 
         courseResponseDto.setId( model.getId() );
-        courseResponseDto.setUuid( model.getUuid() );
+        courseResponseDto.setRefUuid( model.getRefUuid() );
         courseResponseDto.setTitle( model.getTitle() );
         courseResponseDto.setTotalComments( model.getTotalComments() );
         courseResponseDto.setTotalShares( model.getTotalShares() );

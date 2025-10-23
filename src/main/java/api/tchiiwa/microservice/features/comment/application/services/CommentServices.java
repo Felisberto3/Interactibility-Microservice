@@ -75,7 +75,8 @@ public class CommentServices implements CommentServiceInPort {
 
         CourseModel courseModel = this.courseRepository.findByUuid(commentModel.getTargetId())
                 .orElseThrow(
-                        () -> new CourseNotFoundException("course not found with id " + commentModel.getTargetId()));
+                        () -> new CourseNotFoundException("course not found with id " +
+                                commentModel.getTargetId()));
 
         Long totalComments = courseModel.getTotalComments() != null ? courseModel.getTotalComments() + 1 : 1;
 
@@ -91,12 +92,28 @@ public class CommentServices implements CommentServiceInPort {
     @Transactional
     @Override
     public void delete(Long id) {
-        this.commentRepository
-                .findById(id)
+        CommentModel commentModel = this.commentRepository.findById(id)
                 .orElseThrow(() -> new CommentNotFoundException("Comment Id not Found with id " + id));
 
+        CourseModel courseModel = this.courseRepository
+                .findByUuid(commentModel.getTargetId())
+                .orElseThrow(() -> new CommentNotFoundException(
+                        "course Id not Found with id " + commentModel.getTargetId()));
+
+        Long totalComments = courseModel.getTotalComments();
+
+        if (totalComments == null || totalComments.compareTo(2L) < 0) {
+            totalComments = 0L;
+        } else {
+            totalComments--;
+        }
+
+        courseModel.setTotalComments(totalComments);
+
+        // delete and udpate course
         this.commentRepository.deleteById(id);
 
+        this.courseRepository.update(courseModel);
     }
 
     @Transactional
@@ -106,18 +123,33 @@ public class CommentServices implements CommentServiceInPort {
 
         long allComments = this.commentRepository.findAll().size();
 
-        List<CommentModel> filteredList = this.commentRepository.findAll(
-                0,
-                Integer.MAX_VALUE);
+        // Lista completa só para cálculo
+        List<CommentModel> filteredList = this.commentRepository.findAll(0, Integer.MAX_VALUE);
 
-        // Fetch paginated comments
-        List<CommentResponseDto> comments = this.commentRepository
-                .findAll(dto.getPage(), dto.getSize())
-                .stream()
-                .map(commentMapper::fromModelToResponseDto)
+        // Buscar comentários principais paginados
+        List<CommentModel> pagedComments = this.commentRepository.findAll(dto.getPage(), dto.getSize());
+
+        // Transformar em DTO + incluir replies paginadas
+        List<CommentResponseDto> comments = pagedComments.stream()
+                .map(comment -> {
+                    CommentResponseDto dtoResponse = commentMapper.fromModelToResponseDto(comment);
+
+                    // Buscar replies paginadas para este comentário
+                    List<CommentModel> replies = commentRepository.findReplies(
+                            comment.getId(),
+                            dto.getRepliesPage(),
+                            dto.getRepliesSize());
+
+                    dtoResponse.setReplies(
+                            replies.stream()
+                                    .map(commentMapper::fromModelToResponseDto)
+                                    .toList());
+
+                    return dtoResponse;
+                })
                 .toList();
 
-        // Calculate pagination details
+        // Calcular detalhes de paginação dos comentários principais
         int totalItems = filteredList.size();
         int totalPages = (int) Math.ceil((double) totalItems / dto.getSize());
         Integer nextPage = (dto.getPage() + 1 >= totalPages) ? null : dto.getPage() + 1;
@@ -131,7 +163,7 @@ public class CommentServices implements CommentServiceInPort {
         pagination.setNextPage(nextPage);
         pagination.setAllItems(allComments);
 
-        // Set response data
+        // Set final response
         response.setComments(comments);
         response.setPaginationResponseDTO(pagination);
 

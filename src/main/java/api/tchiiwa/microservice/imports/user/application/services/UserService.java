@@ -1,6 +1,7 @@
 package api.tchiiwa.microservice.imports.user.application.services;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import api.tchiiwa.microservice.imports.user.application.dtos.PaginatedUsersResponseDTO;
@@ -31,8 +32,10 @@ public class UserService implements UserServiceInPort {
 
     @Transactional
     @Override
-    public void create(UserCreateRequestDto dto) {
-        UserModel userModel = userMapper.fromDtoToModel(dto);
+    public void create(UUID uuid) {
+
+        UserModel userModel = new UserModel();
+        userModel.setRefUuid(uuid);
 
         this.userRepository.create(userModel);
 
@@ -108,12 +111,9 @@ public class UserService implements UserServiceInPort {
 
     @Transactional
     @Override
-    public void deleteUser(Long id) {
-        this.userRepository
-                .findById(id)
-                .orElseThrow(() -> new UserNotFoundException("User not found with id " + id));
+    public void deleteUser(UUID uuid) {
 
-        this.userRepository.deleteUser(id);
+        this.userRepository.deleteUser(uuid);
     }
 
 }

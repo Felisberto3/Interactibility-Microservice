@@ -17,6 +17,6 @@ public interface UserRepositoryOutPort {
 
     List<UserModel> findAll(int page, int size);
 
-    void deleteUser(Long id);
+    void deleteUser(UUID id);
 
 }

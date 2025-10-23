@@ -5,28 +5,32 @@ import java.util.UUID;
 
 public class CourseModel {
     private Long id;
-    private UUID uuid;
-    private String title;
-    private Long totalComments;// quantidade de comentarios que o course tem
-    private Long totalShares;// quantidade de partilhas que o course tem
-    private Long totalViews;// quantidade de visualização que o course tem
-    private LocalDateTime createdAt;
+    private UUID refUuid;
 
+    private String title;
+
+    private Long totalComments = 0L;
+
+    private Long totalShares = 0L;
+
+    private Long totalViews = 0L;
+
+    private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime deletedAt;
 
     public CourseModel() {
     }
 
-    public CourseModel(Long id, UUID uuid, String title, Long totalComments, Long totalShares, Long totalViews,
-            LocalDateTime createdAt, LocalDateTime updatedAt, LocalDateTime deletedAt) {
+    public CourseModel(Long id, UUID refUuid, LocalDateTime createdAt, String title, Long totalComments,
+            Long totalShares, Long totalViews, LocalDateTime updatedAt, LocalDateTime deletedAt) {
         this.id = id;
-        this.uuid = uuid;
+        this.refUuid = refUuid;
+        this.createdAt = createdAt;
         this.title = title;
         this.totalComments = totalComments;
         this.totalShares = totalShares;
         this.totalViews = totalViews;
-        this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.deletedAt = deletedAt;
     }
@@ -39,12 +43,20 @@ public class CourseModel {
         this.id = id;
     }
 
-    public UUID getUuid() {
-        return uuid;
+    public UUID getRefUuid() {
+        return refUuid;
     }
 
-    public void setUuid(UUID uuid) {
-        this.uuid = uuid;
+    public void setRefUuid(UUID refUuid) {
+        this.refUuid = refUuid;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 
     public String getTitle() {
@@ -77,14 +89,6 @@ public class CourseModel {
 
     public void setTotalViews(Long totalViews) {
         this.totalViews = totalViews;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
     }
 
     public LocalDateTime getUpdatedAt() {

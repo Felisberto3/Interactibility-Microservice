@@ -4,8 +4,10 @@ plugins {
 }
 
 repositories {
-    mavenCentral()
+  mavenCentral()
     mavenLocal()
+    maven { url "https://maven.quarkus.io" }
+    maven { url "https://repo.quarkiverse.io/repository/quarkiverse-releases/" }
 }
 
 dependencies {
@@ -22,6 +24,7 @@ dependencies {
     implementation 'io.quarkus:quarkus-smallrye-jwt'
     implementation 'io.quarkus:quarkus-jdbc-postgresql'
     implementation 'io.quarkus:quarkus-arc'
+   implementation("io.quarkiverse.rabbitmqclient:quarkus-rabbitmq-client:3.2.1")
     testImplementation 'io.quarkus:quarkus-junit5'
     testImplementation 'io.rest-assured:rest-assured'
 }

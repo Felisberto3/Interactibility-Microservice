@@ -5,11 +5,11 @@ import java.util.UUID;
 
 public class UserModel {
     private Long id;
-    private UUID uuid;
+    private UUID refUuid;
 
-    private String name;
-    private String email;
-    private String avatarUrl;
+    // private String name;
+    // private String email;
+    // private String avatarUrl;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -18,13 +18,9 @@ public class UserModel {
     public UserModel() {
     }
 
-    public UserModel(Long id, UUID uuid, String name, String email, String avatarUrl, LocalDateTime createdAt,
-            LocalDateTime updatedAt, LocalDateTime deletedAt) {
+    public UserModel(Long id, UUID refUuid, LocalDateTime createdAt, LocalDateTime updatedAt, LocalDateTime deletedAt) {
         this.id = id;
-        this.uuid = uuid;
-        this.name = name;
-        this.email = email;
-        this.avatarUrl = avatarUrl;
+        this.refUuid = refUuid;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.deletedAt = deletedAt;
@@ -38,36 +34,12 @@ public class UserModel {
         this.id = id;
     }
 
-    public UUID getUuid() {
-        return uuid;
+    public UUID getRefUuid() {
+        return refUuid;
     }
 
-    public void setUuid(UUID uuid) {
-        this.uuid = uuid;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getAvatarUrl() {
-        return avatarUrl;
-    }
-
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setRefUuid(UUID refUuid) {
+        this.refUuid = refUuid;
     }
 
     public LocalDateTime getCreatedAt() {

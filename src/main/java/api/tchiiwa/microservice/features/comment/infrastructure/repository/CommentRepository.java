@@ -9,6 +9,7 @@ import api.tchiiwa.microservice.features.comment.domain.exceptions.CommentNotFou
 import api.tchiiwa.microservice.features.comment.domain.mappers.CommentMapper;
 import api.tchiiwa.microservice.features.comment.domain.models.CommentModel;
 import api.tchiiwa.microservice.features.comment.infrastructure.entity.CommentEntity;
+import io.quarkus.panache.common.Page;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -30,8 +31,8 @@ public class CommentRepository implements CommentRepositoryOutPort {
     }
 
     @Override
-    public void deleteById(Long id) {
-        this.commentRepository.deleteById(id);
+    public boolean deleteById(Long id) {
+        return this.commentRepository.deleteById(id);
     }
 
     @Override
@@ -46,8 +47,19 @@ public class CommentRepository implements CommentRepositoryOutPort {
     @Override
     public List<CommentModel> findAll(int page, int size) {
         return this.commentRepository
-                .findAll()
+                .findTopLevelComments()
                 .page(page, size)
+                .stream()
+                .map(commentMapper::fromEntityToModel)
+                .toList();
+    }
+
+    @Override
+    public List<CommentModel> findReplies(Long parentId, int repliesPage, int repliesSize) {
+        return this.commentRepository
+                .findReplies(parentId)
+                .page(Page.of(repliesPage, repliesSize))
+                .list()
                 .stream()
                 .map(commentMapper::fromEntityToModel)
                 .toList();

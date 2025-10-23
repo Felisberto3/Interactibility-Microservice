@@ -13,7 +13,7 @@ public interface CommentRepositoryOutPort {
 
     void update(CommentModel model);
 
-    void deleteById(Long id);
+    boolean deleteById(Long id);
 
     List<CommentModel> findAll();
 
@@ -22,5 +22,7 @@ public interface CommentRepositoryOutPort {
     void create(CommentModel model);
 
     void updateTotalReplies(CommentModel model);
+
+    List<CommentModel> findReplies(Long parentId, int repliesPage, int repliesSize);
 
 }

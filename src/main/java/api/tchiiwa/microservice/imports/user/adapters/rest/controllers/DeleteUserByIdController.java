@@ -18,7 +18,7 @@ public class DeleteUserByIdController {
     @DELETE
     @Path("delete/{id}")
     public void deleteById(@PathParam("id") Long id) {
-        this.service.deleteUser(id);
+        // this.service.deleteUser(id);
     }
 
 }
